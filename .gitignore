@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+# puzzle inputs should not be published
+input.txt
