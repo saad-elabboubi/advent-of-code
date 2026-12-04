@@ -1,13 +1,12 @@
 def solve(input: list[str]) -> int:
     res = 0
-    for line in input:
-        res += repair(barcode=line)
+    res += repair(barcode=input)
     return res
 
 
 def repair(barcode: str) -> int:
     # we will search for k which is the lenght of the instructions such as if p is pattern then
-    # barcode[i] == p[i%k] , we can even binary search k from 1 to len(barcode) and check
+    # barcode[i] == p[i%k] , we can even binary search k from 1 to len(barcode) and check (tried it didnt work out)
     max_k = len(barcode)
     res = max_k
     for k in range(1, max_k):
@@ -31,4 +30,6 @@ def can_repair(barcode: str, k: int) -> bool:
 if __name__ == "__main__":
     with open("input.txt") as f:
         input = f.read().splitlines()
-        print(solve(input))
+        new_input = "".join(input)
+        print(len(new_input))
+        print(solve(new_input))
