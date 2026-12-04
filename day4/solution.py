@@ -8,11 +8,9 @@ def repair(barcode: str) -> int:
     # we will search for k which is the lenght of the instructions such as if p is pattern then
     # barcode[i] == p[i%k] , we can even binary search k from 1 to len(barcode) and check (tried it didnt work out)
     max_k = len(barcode)
-    res = max_k
     for k in range(1, max_k):
         if can_repair(barcode, k):
-            res = min(res, k)
-
+            return k
     return res
 
 
